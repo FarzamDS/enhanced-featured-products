@@ -1,0 +1,185 @@
+<!--
+ * products_popup.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$topCategories = $block->getCategoriesWithLevel(3);
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$customerSession = $objectManager->get('Magento\Customer\Model\Session');
+?>
+<style type="text/css">
+</style>
+<style type="text/css" class="ui-menu-item">
+</style>
+<li class="shop-nav-links-shop-products test megamenu level-top-sectioned level0 nav-1 category-item level-top parent ui-menu-item shop-products-li">
+    <a href="/products.html" class="level-top ui-menu-item-wrapper">
+        <span class="ui-menu-icon ui-icon ui-icon-caret-1-e"></span>
+        <span><?= // Output PHP variable $escaper->escapeHtml(__("Shop Products")) ?></span>
+    </a>
+    <ul class="level0 submenu sectioned hide-all-category ui-menu ui-widget ui-widget-content ui-front" style="display:none" aria-expanded="false" aria-hidden="true">
+        <li class="submenu-child ui-menu-item">
+            <div class="nav-categories-menu">
+              <div class="nav-categories-menu-wrapper">
+                <div class="nav-categories-column nav-categories-column-top-level">
+                  <ul class="ui-menu ui-widget ui-widget-content ui-front" role="menu"   aria-hidden="true" aria-expanded="false">
+                    <?php // Start PHP code block foreach($topCategories as $categories): ?>
+                    <li class="nav-categories-menu-item ui-menu-item" data-cat-id="<?= // Output PHP variable $categories->getId() ?>">
+                        <a href="<?= // Output PHP variable $categories->getUrl() ?>" class="nav-categories-menu-item-link">
+                            <span class="nav-categories-menu-item-icon ui-menu-item-wrapper" id="ui-id-5" tabindex="-1" role="menuitem">
+                            </span>
+                            <span class="nav-categories-menu-item-label ui-menu-item-wrapper" id="ui-id-6" tabindex="-1" role="menuitem">
+                                <span class="nav-categories-menu-item-label-title"><?= // Output PHP variable $categories->getName() ?></span>
+                                <span class="nav-categories-menu-item-label-subtitle"></span>
+                            </span>
+                      </a>
+                    </li>
+                    <?php // Start PHP code block endforeach; ?>
+                  </ul>
+                </div>
+                <div class="nav-categories-column nav-categories-menu-wrapper-col-main">
+                  <div class="nav-categories-menu-search-wrap">
+                    <span class="nav-categories-menu-search-view-all">
+                      <a href="https:
+                    </span>
+                    <span class="nav-categories-menu-search-bar">
+                      <input name="category_search_field" placeholder="Search for a product or category">
+                    </span>
+                  </div>
+                  <div class="category-banner-section">
+                    <div class="category-banner">
+                        <?php // Start PHP code block if($customerSession->isLoggedIn()){ ?>
+                            <?= // Output PHP variable $this->getLayout()
+                            ->createBlock('Magento\Cms\Block\Block')
+                            ->setBlockId('shop_home_v23_megamenu_products_banner_logged_in')
+                            ->toHtml();  ?>
+                        <?php // Start PHP code block } else { ?>
+                            <?= // Output PHP variable $this->getLayout()
+                            ->createBlock('Magento\Cms\Block\Block')
+                            ->setBlockId('shop_home_v23_megamenu_products_banner_guest')
+                            ->toHtml();  ?>
+                        <?php // Start PHP code block } ?>
+                    </div>
+                </div>
+                <div class="category-products-container">
+                    <h1><?= // Output PHP variable __("POPULAR PRODUCTS") ?></h1>
+                    <div class="product-item-slider">
+                        <div class="product-item-div">
+                            <div class="product-image">
+                                <a href="">
+                                    <img src="https:
+                                </a>
+                            </div>
+                            <div class="product-content">
+                                <p class="product-name">NVAC</p>
+                                <p class="product-description">10-110MB NG/LP 95% BOILER ONLY</p>
+                                <p class="product-sku"><?= // Output PHP variable __("SKU#") . " " . "610068" ?></p>
+                            </div>
+                        </div>
+                        <div class="product-item-div">
+                            <div class="product-image">
+                                <a href="">
+                                    <img src="https:
+                                </a>
+                            </div>
+                            <div class="product-content">
+                                <p class="product-name">NVAC</p>
+                                <p class="product-description">10-110MB NG/LP 95% BOILER ONLY</p>
+                                <p class="product-sku"><?= // Output PHP variable __("SKU#") . " " . "610068" ?></p>
+                            </div>
+                        </div>
+                        <div class="product-item-div">
+                            <div class="product-image">
+                                <a href="">
+                                    <img src="https:
+                                </a>
+                            </div>
+                            <div class="product-content">
+                                <p class="product-name">NVAC</p>
+                                <p class="product-description">10-110MB NG/LP 95% BOILER ONLY</p>
+                                <p class="product-sku"><?= // Output PHP variable __("SKU#") . " " . "610068" ?></p>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                  <div class="nav-categories-menu-main-content">
+                    <?php // Start PHP code block foreach($topCategories as $categories): ?>
+                        <div class="nav-categories-menu-sub-cats-menu nav-categories-menu-sub-cats-menu-<?= // Output PHP variable $categories->getId() ?> top-selected-category nav-categories-menu-sub-cats-menu-hide">
+                          <ul role="menu" aria-hidden="false" aria-expanded="false" class="ui-menu ui-widget ui-widget-content ui-front">
+                            <?php // Start PHP code block
+                                $childCategories = $block->getChildCategories($categories);
+                            ?>
+                            <?php // Start PHP code block foreach($childCategories as $childCat): ?>
+                                <li class="nav-categories-menu-sub-cats-menu-item nav-categories-menu-sub-cats-menu-item-lvl-1 ui-menu-item" data-cat-id="<?= // Output PHP variable $childCat->getId() ?>">
+                                  <a href="<?= // Output PHP variable $childCat->getUrl() ?>" id="ui-id-210" tabindex="-1" role="menuitem" class="ui-menu-item-wrapper"><?= // Output PHP variable $childCat->getName() ?></a>
+                                </li>
+                            <?php // Start PHP code block endforeach; ?>
+                          </ul>
+                        </div>
+                        <?php // Start PHP code block foreach($childCategories as $childCat): ?>
+                            <div class="nav-categories-menu-last-cats-menu nav-categories-menu-sub-cats-menu nav-categories-menu-sub-cats-menu-<?= // Output PHP variable $childCat->getId() ?> nav-categories-menu-sub-cats-menu-hide">
+                                <?php // Start PHP code block
+                                    $thirdChildCat = $block->getChildCategories($childCat);
+                                ?>
+                                <ul role="menu" aria-hidden="true" aria-expanded="false" class="ui-menu ui-widget ui-widget-content ui-front">
+                                    <?php // Start PHP code block foreach($thirdChildCat as $thirdChild): ?>
+                                        <li class="nav-categories-menu-sub-cats-menu-item nav-categories-menu-sub-cats-menu-item-lvl-1 ui-menu-item" data-cat-id="<?= // Output PHP variable $thirdChild->getId() ?>">
+                                          <a href="<?= // Output PHP variable $thirdChild->getUrl() ?>" id="ui-id-240" tabindex="-1" role="menuitem" class="ui-menu-item-wrapper"><?= // Output PHP variable $thirdChild->getName() ?></a>
+                                        </li>
+                                    <?php // Start PHP code block endforeach; ?>
+                                </ul>
+                            </div>
+                        <?php // Start PHP code block endforeach; ?>
+                    <?php // Start PHP code block endforeach; ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </li>
+    </ul>
+</li>
+<script type="text/javascript">
+require(["jquery"], function($){
+    $(document).ready(function(){
+        $(".shop-nav-links-shop-products > ul").hover(function(){
+        },function(){
+            $(".selected-child-cat").removeClass("selected-child-cat");
+            $(".selected-parent-cat").removeClass("selected-parent-cat");
+            $(".nav-categories-menu-sub-cats-menu-show").addClass("nav-categories-menu-sub-cats-menu-hide");
+            $(".nav-categories-menu-sub-cats-menu-show").removeClass("nav-categories-menu-sub-cats-menu-show");
+            $(".nav-categories-menu-last-cats-menu-show").addClass("nav-categories-menu-sub-cats-menu-hide");
+            $(".nav-categories-menu-last-cats-menu-show").removeClass("nav-categories-menu-last-cats-menu-show");
+            $(".category-banner-section").css("display", "block");
+            $(".category-products-container").css("display", "block");
+            $(".nav-categories-menu-search-wrap").css("display", "block");
+        });
+        $(".nav-categories-menu-item").hover(function() {
+            var cat_id = $(this).attr("data-cat-id");
+            $(".selected-parent-cat").removeClass("selected-parent-cat");
+            $(".selected-child-cat").removeClass("selected-child-cat");
+            $(".category-banner-section").css("display", "none");
+            $(".category-products-container").css("display", "none");
+            $(".nav-categories-menu-search-wrap").css("display", "none");
+            $(".nav-categories-menu-last-cats-menu-show").addClass("nav-categories-menu-sub-cats-menu-hide");
+            $(".nav-categories-menu-last-cats-menu-show").removeClass("nav-categories-menu-last-cats-menu-show");
+            $(".nav-categories-menu-sub-cats-menu").addClass("nav-categories-menu-sub-cats-menu-hide");
+            $(".nav-categories-menu-sub-cats-menu").removeClass("nav-categories-menu-sub-cats-menu-show");
+            $(".nav-categories-menu-sub-cats-menu-"+cat_id).removeClass("nav-categories-menu-sub-cats-menu-hide");
+            $(".nav-categories-menu-sub-cats-menu-"+cat_id).addClass("nav-categories-menu-sub-cats-menu-show");
+            $(this).addClass("selected-parent-cat");
+        });
+        $(".top-selected-category li.nav-categories-menu-sub-cats-menu-item").hover(function() {
+            var cat_id = $(this).attr("data-cat-id");
+            $(".selected-child-cat").removeClass("selected-child-cat");
+            $(".nav-categories-menu-last-cats-menu-show").addClass("nav-categories-menu-sub-cats-menu-hide");
+            $(".nav-categories-menu-last-cats-menu-show").removeClass("nav-categories-menu-last-cats-menu-show");
+            $(".nav-categories-menu-sub-cats-menu-" + cat_id).removeClass("nav-categories-menu-sub-cats-menu-hide");
+            $(".nav-categories-menu-sub-cats-menu-" + cat_id).addClass("nav-categories-menu-last-cats-menu-show");
+            $(this).addClass("selected-child-cat");
+        });
+    });
+});
+</script>

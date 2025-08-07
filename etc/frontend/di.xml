@@ -1,0 +1,15 @@
+<!--
+ * di.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+    <type name="Magento\Theme\Block\Html\Topmenu"> <!-- Configuration section -->
+        <plugin name="DS_FeaturedProducts::TopMenuFirst"
+                type="DS\FeaturedProducts\Plugin\Topmenu" sortOrder="999" />
+    </type>
+</config>

@@ -1,0 +1,18 @@
+<!--
+ * routes.xml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?xml version="1.0"?>
+<?xml version="1.0"?>
+<config xmlns:xsi="http:
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd"> <!-- Configuration section -->
+    <router id="standard">
+        <route id="kensiumfeaturedproducts" frontName="kensiumfeaturedproducts">
+            <module name="DS_FeaturedProducts"/> <!-- Module configuration -->
+        </route>
+    </router>
+</config>

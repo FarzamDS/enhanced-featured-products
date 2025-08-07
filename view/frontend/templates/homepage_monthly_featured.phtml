@@ -1,0 +1,118 @@
+<!--
+ * homepage_monthly_featured.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$productCollection = $block->getMonthlyFeaturedProducts();
+?>
+<div class="widget block block-static-block">
+<style>
+.shop-home-monthly-featued-outer-container {
+  background-color: #242B42;
+}
+.shop-home-monthly-featued-title {}
+.shop-home-monthly-featued-title h3 {
+  font-family: "Big Shoulders Display", cursive;
+  font-size: 3.6em;
+  font-weight: 400;
+  line-height: 2.6em;
+  margin-top: 0px;
+  letter-spacing: 0.05em !important;
+  text-align: center;
+}
+.shop-home-monthly-featued-products {
+text-align: center;
+}
+.shop-home-monthly-featued-products-item {
+display: inline-flex;
+margin: 20px;
+height: 400px;
+width: 250px;
+overflow: hidden;
+border: 1px solid #ededed;
+border-radius: 5px;
+background: #f6f6f6;
+position: relative;
+}
+.shop-home-monthly-featued-products-item a {
+width: 100%;
+display: block;
+}
+.shop-home-monthly-featued-products-item .product-image-container img {
+width: 100%;
+}
+.shop-home-monthly-featued-products-item .shop-home-monthly-featured-product-content {
+background: #f6f6f6;
+padding: 10px;
+height: 100%;
+}
+.shop-home-monthly-featued-products-item .shop-home-monthly-featured-product-content p {
+font-family: "Poppins", sans-serif;
+font-weight: 300;
+font-size: 1em;
+line-height: 1em;
+color: #6a6a6a;
+}
+.shop-home-monthly-featued-products-item .shop-home-monthly-featured-product-content p strong {
+font-weight: 500;
+color: #222;
+color: #0269ae;
+font-size: 1.2em;
+}
+.shop-home-monthly-featued-product-discount {
+height: 20px;
+position: absolute;
+top: 20px;
+left: 20px;
+z-index: 2;
+}
+.shop-home-monthly-featued-product-discount span {
+display: block;
+color: #fff;
+background: #00964B;
+font-family: "Poppins", sans-serif;
+font-weight: 400;
+font-size: 1em;
+padding: 5px;
+border-radius: 5px;
+}
+</style>
+  <div class="shop-home-monthly-featued-outer-container">
+    <div class="shop-home-monthly-featued-title">
+        <h3>
+          <span class="shop-white-text">MONTHLY</span> <span class="shop-blue-light-text">SPECIALS</span>
+        </h3>
+    </div>
+    <div class="shop-home-monthly-featued-products">
+        <?php // Start PHP code block foreach($productCollection as $product): ?>
+        <div class="shop-home-monthly-featued-products-item">
+            <a href="<?= // Output PHP variable $block->escapeUrl($product->getProductUrl()) ?>">
+              <?php // Start PHP code block if(!empty($product->getShopXMonthlySpecialAmount())){ ?>
+                <div class="shop-home-monthly-featued-product-discount">
+                    <span>Save <?= // Output PHP variable number_format($product->getShopXMonthlySpecialAmount(),0) ?>%</span>
+                </div>
+              <?php // Start PHP code block } ?>
+              <div class="shop-home-monthly-featued-product">
+                  <div class="shop-home-monthly-featued-product-image">
+                      <span class="product-image-container" style="width:240px;">
+                          <span class="product-image-wrapper" style="padding-bottom: 125%;">
+                              <!-- <img class="product-image-photo lazy" src="https:
+                              <?= // Output PHP variable $block->getImage($product)->toHtml(); ?>
+                          </span>
+                      </span>
+                  </div>
+                  <div class="shop-home-monthly-featured-product-content">
+                      <p><strong><?= // Output PHP variable $product->getName() ?></strong></p>
+                      <p><?= // Output PHP variable $product->getShortDescription() ?></p>   
+                  </div>
+              </div>
+            </a>
+        </div>
+        <?php // Start PHP code block endforeach; ?>
+    </div>
+  </div>
+</div>

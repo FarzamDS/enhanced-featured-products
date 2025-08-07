@@ -1,0 +1,213 @@
+<!--
+ * homepage_features_products.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$productCollection = $block->getFeaturedProducts();
+$categories = [];
+if(!empty($productCollection)){
+    foreach($productCollection as $product){
+        $category = $block->getProductCategory($product);
+        if(!empty($category)){
+            $categories[$category->getName()] = $category; 
+        }
+    }
+}
+?>
+<div class="widget block block-static-block">
+<style>
+.shop-home-featured-products {
+  padding: 100px 0;
+}
+.shop-home-featured-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: normal;
+  align-items: normal;
+  align-content: normal;
+  height: 100%;
+}
+.shop-home-featured-heading {
+  display: inline-flex;
+}
+.shop-home-featured-view-more {
+  float: right;
+  display: inline-flex;
+  padding-top: 20px;
+}
+.shop-home-featured-view-more a {
+  color: #222;
+  text-transform: uppercase;
+  font-family: "Big Shoulders Display", cursive;
+  font-size: 1.6em;
+  font-weight: 400;
+  line-height: 1.6em;
+  margin-top: 0px;
+}
+.shop-home-featured-products-cat-scroller h3 {
+}
+.shop-home-featured-products-scroll-list {
+  display: block;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: 250px;
+  align-self: auto;
+  order: 0;
+  align-items: stretch;
+  padding-right: 20px;
+}
+.shop-home-featured-products-scroll-list ul {
+  padding: 0;
+}
+.shop-home-featured-products-scroll-list ul li {
+  list-style-type: none;
+  border-left: 2px solid #e1e1e1;
+  margin: 0;
+  padding-bottom: 10px;
+  padding-left: 10px;
+}
+.shop-home-featured-products-scroll-list ul li a {
+  color: #676a71;
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-size: 1.2em;
+  display: block;
+}
+.shop-home-featured-products-scroll-list ul li.shop-tabs-links-active {
+  border-color: #222;
+}
+.shop-home-featured-products-scroll-list ul li.shop-tabs-links-active a, .shop-home-featured-products-scroll-list ul li a:hover {
+  color: #0e1a32;
+  font-weight: 400;
+}
+.shop-home-featured-products-inner {
+  padding-left: 20px;
+  display: block;
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: auto;
+  align-self: auto;
+  order: 0;
+  align-items: stretch;
+}
+.shop-home-featured-products-item {
+  display: inline-flex;
+  margin: 20px;
+  height: 400px;
+  width: 250px;
+  overflow: hidden;
+  border: 1px solid #ededed;
+  border-radius: 5px;
+  background: #fff;
+  background: #f6f6f6;
+}
+.shop-home-featured-products-item a {
+  width: 100%;
+  display: block;
+}
+.shop-home-featured-products-item .product-image-container img {
+  width: 100%;
+}
+.shop-home-featured-products-item .shop-home-featured-products-content {
+  background: #f6f6f6;
+  padding: 10px;
+  height: 100%;
+}
+.shop-home-featured-products-item .shop-home-featured-products-content p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-size: 1em;
+  line-height: 1em;
+  color: #6a6a6a;
+}
+.shop-home-featured-products-item .shop-home-featured-products-content p strong {
+  font-weight: 500;
+  color: #222;
+  color: #0269ae;
+  font-size: 1.2em;
+}
+.shop-home-featured-products-item .shop-home-featured-products-content p.name {
+}
+.shop-home-featured-products-item .shop-home-featured-products-content p.description {
+}
+.shop-home-featured-products-item .shop-home-featured-products-content p.sku {
+}
+</style>
+<div class="shop-home-featured-products">
+  <div class="row">
+      <div class="shop-home-featured-heading">
+        <h3 class="shop-title-text shop-large-title">
+          <span class="shop-blue-text">Explore</span>
+          <span class="shop-green-text">Our Products</span>
+        </h3>
+      </div>
+      <div class="shop-home-featured-view-more">
+          <a href="/products.html" class="">View More</a>
+      </div>
+  </div>
+  <div class="shop-home-featured-row shop-tabs">
+      <div class="shop-home-featured-products-cat-scroller">
+          <div class="shop-home-featured-products-scroll-list">
+              <ul class="shop-tabs-links">
+                <?php // Start PHP code block $activeClass="shop-tabs-links-active" ?>
+                <?php // Start PHP code block $firstCat = ""; ?>
+                <?php // Start PHP code block foreach($categories as $key => $cat): ?>
+                    <?php // Start PHP code block 
+                      if(empty($firstCat)){
+                          $firstCat = $cat->getEntityId();
+                      }
+                    ?>
+                    <li class="<?= // Output PHP variable $activeClass ?>" data-shop-tab-id="cat-<?= // Output PHP variable $cat->getEntityId() ?>"><a href="javascript:void(0);"><?= // Output PHP variable $cat->getName() ?></a></li>
+                    <?php // Start PHP code block $activeClass="" ?>
+                <?php // Start PHP code block endforeach; ?>
+            </ul>
+          </div>
+      </div>
+      <div class="shop-home-featured-products-inner">
+        <?php // Start PHP code block foreach($productCollection as $product): ?>
+            <?php // Start PHP code block 
+                $catClass = "";
+                $cate = $block->getProductCategory($product);
+                if(!empty($cate)){
+                    $catClass = "cat-". $cate->getEntityId();
+                }
+            ?>                   
+        <div class="shop-home-featured-products-item <?= // Output PHP variable $firstCat == $cate->getEntityId() ? "shop-tab-pane-active":"" ?>"  data-shop-tab-pane-id="<?= // Output PHP variable $catClass ?>">
+              <a href="<?= // Output PHP variable $block->escapeUrl($product->getProductUrl()) ?>">
+                  <div class="shop-home-featured-products-img">
+                    <span class="product-image-container" style="width:240px;">
+                      <span class="product-image-wrapper" style="padding-bottom: 125%;">
+                          <!-- <img class="product-image-photo lazy" src="https:
+                          <?= // Output PHP variable $block->getImage($product)->toHtml(); ?>
+                    </span>
+                  </div>
+                  <div class="shop-home-featured-products-content">
+                      <p class="name"><strong><?= // Output PHP variable $product->getName() ?></strong></p>
+                      <p class="description"><?= // Output PHP variable $product->getShortDescription() ?></p>
+                      <p class="sku">SKU# <?= // Output PHP variable $product->getSku() ?></p>
+                  </div>
+              </a>
+        </div>
+        <?php // Start PHP code block endforeach; ?>
+      </div>
+  </div>
+</div>
+<script>
+require(['jquery'], function($){
+    $(document).ready(function(){
+        $(document).on("click",".featured-products-cat-scroller li a", function(){
+            $(".featured-products-item").addClass("featured-hide");
+            var cat = $(this).attr("data-cat");
+            $(".featured-cat-selected").removeClass("featured-cat-selected");
+            $(this).addClass("featured-cat-selected");
+            $("." + cat).removeClass("featured-hide");
+        })
+    })
+});
+</script>
+</div>

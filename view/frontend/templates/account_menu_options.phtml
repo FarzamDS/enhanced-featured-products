@@ -1,0 +1,70 @@
+<!--
+ * account_menu_options.phtml
+ *
+ * @package Shop
+ * @author Shop Development Team
+ * @copyright Copyright (c) 2025 Shop. All rights reserved.
+ -->
+
+<?php // Start PHP code block
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$customerSession = $objectManager->create('Magento\Customer\Model\Session');
+if ($customerSession->isLoggedIn()) {
+?>
+<li class="shop-nav-links-mobile-customer test megamenu level-top-sectioned level0 nav-1 category-item parent ui-menu-item mobile-customer-li">
+    <a href="javascript:void(0);" class="level-top ui-menu-item-wrapper">
+        <span class="ui-menu-icon ui-icon ui-icon-caret-1-e"></span>
+        <span><?= // Output PHP variable $escaper->escapeHtml(__("Hi " . $customerSession->getCustomer()->getName() . "!")) ?></span>
+    </a>
+    <ul class="level0 submenu sectioned hide-all-category ui-menu ui-widget ui-widget-content ui-front" style="display:none" aria-expanded="false" aria-hidden="true">
+        <li class="submenu-child ui-menu-item shop-header-links-support-li mega-menu-content mega-menu-store">
+            <a href="/customer/account/logout/"><?= // Output PHP variable $escaper->escapeHtml(__("SIGN OUT")) ?></a>
+        </li>
+        <li class="submenu-child ui-menu-item shop-header-links-support-li mega-menu-content mega-menu-store">
+            <a href="/customer/account/"><?= // Output PHP variable $escaper->escapeHtml(__("MY ACCOUNT")) ?></a>
+        </li>
+        <li class="submenu-child ui-menu-item shop-header-links-support-li mega-menu-content mega-menu-store">
+            <a href="/sales/order/pastorder"><?= // Output PHP variable $escaper->escapeHtml(__("OPEN ORDERS")) ?></a>
+        </li>
+        <li class="submenu-child ui-menu-item shop-header-links-support-li mega-menu-content mega-menu-store">
+            <a href="/company/"><?= // Output PHP variable $escaper->escapeHtml(__("COMPANY SUBACCOUNTS")) ?></a>
+        </li>
+        <li class="submenu-child ui-menu-item shop-header-links-support-li mega-menu-content mega-menu-store">
+            <a href="/negotiable_quote/quote/"><?= // Output PHP variable $escaper->escapeHtml(__("MY QUOTES")) ?></a>
+        </li>
+        <li class="submenu-child ui-menu-item shop-header-links-support-li mega-menu-content mega-menu-store">
+            <a href="/quickorder/"><?= // Output PHP variable $escaper->escapeHtml(__("QUICK ORDER")) ?></a>
+        </li>
+        <li class="submenu-child ui-menu-item shop-header-links-support-li mega-menu-content mega-menu-store">
+            <a href="/brands/"><?= // Output PHP variable $escaper->escapeHtml(__("BRANDS")) ?></a>
+        </li>
+    </ul>
+</li>
+<?php // Start PHP code block } ?>
+<li class="shop-nav-links-mobile-support test megamenu level-top-sectioned level0 nav-1 category-item parent ui-menu-item mobile-suppport-li">
+    <a href="javascript:void(0);" class="level-top ui-menu-item-wrapper">
+        <span class="ui-menu-icon ui-icon ui-icon-caret-1-e"></span>
+        <span><?= // Output PHP variable $escaper->escapeHtml(__("Support")) ?></span>
+    </a>
+    <ul class="level0 submenu sectioned hide-all-category ui-menu ui-widget ui-widget-content ui-front" style="display:none" aria-expanded="false" aria-hidden="true">
+        <li class="submenu-child ui-menu-item shop-header-links-support-li mega-menu-content mega-menu-store">
+            <?php // Start PHP code block echo $this->getLayout()
+            ->createBlock('Magento\Cms\Block\Block')
+            ->setBlockId('support_nav_block')
+            ->toHtml();
+            ?>
+        </li>
+        <li class="shop-header-links-support-li mobile-menu-back-item">
+            <a href="javascript:void(0);" class="shop-header-links-support-link menu-link mobile-menu-back-link">Back</a>
+        </li>
+    </ul>
+</li>
+<?php // Start PHP code block if (!$customerSession->isLoggedIn()) { ?>
+<li class="shop-nav-links-mobile-login megamenu level-top-sectioned level0 nav-3 category-item ui-menu-item" data-test="test">
+    <a href="/customer/account/login" class="level-top ui-menu-item-wrapper" id="ui-id-122" tabindex="-1" role="menuitem">
+        <span><?= // Output PHP variable $escaper->escapeHtml(__("Login And Register")) ?></span>
+    </a>
+</li>
+<?php // Start PHP code block } ?>
+<style type="text/css">
+</style>
